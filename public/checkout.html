@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Stripe Shopping Service</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🛒 Stripe Shopping</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products.html">Products</a></li>
+                <li><a href="/checkout.html" class="active">Checkout</a></li>
+                <li><a href="/subscription.html">Subscriptions</a></li>
+                <li><a href="/refund.html">Refunds</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <h1>Checkout & Payment Processing</h1>
+        <p class="subtitle">Learn Stripe Checkout Sessions and Payment Intents</p>
+
+        <div id="successMessage" class="alert alert-success" style="display: none;">
+            <h3>✓ Payment Successful!</h3>
+            <p>Thank you for your purchase.</p>
+        </div>
+
+        <div id="cancelMessage" class="alert alert-warning" style="display: none;">
+            <h3>⚠ Payment Canceled</h3>
+            <p>Your payment was canceled.</p>
+        </div>
+
+        <div class="section">
+            <h2>Method 1: Stripe Checkout (Hosted)</h2>
+            <p>Stripe handles the entire payment UI with a pre-built checkout page.</p>
+            
+            <div class="form">
+                <div class="form-group">
+                    <label for="checkoutEmail">Customer Email</label>
+                    <input type="email" id="checkoutEmail" placeholder="customer@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="checkoutPriceId">Price ID (from Products page)</label>
+                    <input type="text" id="checkoutPriceId" placeholder="price_xxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkoutQuantity">Quantity</label>
+                    <input type="number" id="checkoutQuantity" value="1" min="1">
+                </div>
+                <button id="checkoutBtn" class="btn btn-primary">Start Checkout</button>
+            </div>
+            <div id="checkoutResult" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h2>Method 2: Payment Intent (Custom Flow)</h2>
+            <p>Create a payment intent for custom payment flows with more control.</p>
+            
+            <form id="paymentIntentForm" class="form">
+                <div class="form-group">
+                    <label for="paymentAmount">Amount (USD)</label>
+                    <input type="number" id="paymentAmount" step="0.01" min="0.50" placeholder="50.00" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentCurrency">Currency</label>
+                    <select id="paymentCurrency">
+                        <option value="usd">USD</option>
+                        <option value="eur">EUR</option>
+                        <option value="gbp">GBP</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Payment Intent</button>
+            </form>
+            <div id="paymentIntentResult" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h2>Customer Management</h2>
+            <p>Create and manage Stripe customers.</p>
+            
+            <form id="customerForm" class="form">
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" placeholder="customer@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerName">Name</label>
+                    <input type="text" id="customerName" placeholder="John Doe">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Customer</button>
+            </form>
+            <div id="customerResult" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h2>List Customers</h2>
+            <button id="loadCustomersBtn" class="btn btn-secondary">Load Customers</button>
+            <div id="customersList" class="list-container"></div>
+        </div>
+
+        <div class="section">
+            <h2>View Charges</h2>
+            <button id="loadChargesBtn" class="btn btn-secondary">Load Recent Charges</button>
+            <div id="chargesList" class="list-container"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Stripe Shopping Service - Learning Platform</p>
+        </div>
+    </footer>
+
+    <script src="/js/checkout.js"></script>
+</body>
+</html>
